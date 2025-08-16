@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+    @page {
+        size: 58mm 210mm;
+        margin: 5mm;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        width: 48mm;
+        font-size: 11px;
+        line-height: 1.4;
+        position: relative;
+        margin: 0;
+        padding: 0;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 8px;
+    }
+    h3 {
+        font-size: 10px;
+        margin-top: 5px;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px dashed #000;
+        margin: 0;
+        padding: 0;
+    }
+
+    ul {
+        font-size: 10px;
+        padding-left: 5px;
+        margin: 5px 0;
+        text-align: left;
+    }
+
+    .WifiName {
+        font-weight: 30px;
+        text-align: left;
+    }
+    .WifiDisplay {
+        font-family: Arial;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .voucher-used {
+        background-color: #90EE90 !important;
+        color: #006400;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+
+    .Para {
+        text-align: left;
+        font-size: 10px;
+    }
+    .until{
+        font-size: 10px;
+    }
+    .voucher-input {
+        margin: 0;
+        text-align: center;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+        width: 80%;
+        font-size: 14px;
+        text-align: center;
+        padding: 3px;
+        letter-spacing: 2px;
+    }
+
+    #voucher-code-container {
+        text-align: center;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    
+    #voucher-code-display {
+        font-size: 42px;
+        font-weight: bold;
+        letter-spacing: 5px;
+    }
+
+    .csv-upload {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .csv-upload input[type="file"] {
+        margin: 5px 0;
+    }
+
+    .navigation-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px 0;
+    }
+
+    .navigation-buttons button {
+        padding: 5px 10px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .navigation-buttons button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    .voucher-counter {
+        text-align: center;
+        font-size: 12px;
+        margin: 5px 0;
+    }
+
+    .mark-used-btn {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        margin: 5px;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+
+    .mark-used-btn:hover {
+        background-color: #45a049;
+    }
+
+    @media print {
+        .hide-on-print {
+            display: none !important;
+        }
+
+        #voucher-code-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0;
+            padding-top: 0mm;
+            width: 100%;
+            text-align: center;
+        }
+
+        body {
+            padding-top: 5px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <div class="voucher-input">
+        <!-- Navigation Controls -->
+        <div class="voucher-counter">
+            <span id="voucher-counter">0 / 0</span>
+        </div>
+        <div class="navigation-buttons">
+            <button id="prev-btn" onclick="navigateVoucher(-1)" disabled>Previous</button>
+            <button id="next-btn" onclick="navigateVoucher(1)" disabled>Next</button>
+            <button id="mark-used-btn" onclick="toggleVoucherUsed()" class="mark-used-btn">Mark Used</button>
+        </div>
+
+        <h1 style="font-size: 10px;">
+            <strong><p><span id="voucher-code-display">______</span></p></strong>
+        </h1>
+
+        <div class="WifiName">
+            <p><b>WIFI NAME:</b></p>
+        </div>
+        <p class="WifiDisplay" id="wifi-name-display"><strong>________</strong></p>
+
+        <div class="Para">
+            <p class="IDNum" id="id-number-section" style="display: none;"><strong>Username: [ID Number]</strong></p>
+            <p><strong>NO. OF DEVICES:</strong> 1 ONLINE DEVICE</p>
+             
+            <p class="until"><strong>DURATION:</strong> UNTIL <span id="valid-until">--/--/----</span></p>
+        </div>
+
+        <br>
+        <hr>
+        <br>
+
+        <h3>WI-FI VOUCHER USE</h3>
+        <ul class="instructions">
+            <li>* Each WI-FI voucher code can be used on different devices but will only grant access to 1 online device. Any attempt to share vouchers will result in restricted access.</li>
+            <li>* Daily data connection is refreshed with a 500MB usage limit.</li>
+            <li>* Ensure that voucher codes are kept private.</li>
+            <li>* Report lost vouchers for replacement.</li>
+        </ul>
+
+        <label for="voucher"><strong>Enter Voucher Code:</strong></label><br>
+        <input type="text" id="voucher" name="voucher" maxlength="6" placeholder="XXXXXX" pattern="\d{6}">
+
+        <div class="voucher-input">
+            <label for="expiry"><strong>Select Expiration Date:</strong></label><br>
+            <input type="date" id="expiry" name="expiry">
+        </div>
+        <br>
+        <select id="wifi-select" aria-label="Small select example">
+            <option selected>Select Wifi Name</option>
+            <option value="PCC Student Wifi">PCC Student Wifi</option>
+            <option value="PCC SOM Wifi">PCC Som Wifi</option>
+            <option value="PCC Faculty Wifi">PCC Faculty Wifi</option>
+        </select>
+        </br>
+        <br>
+    </div>
+
+    <script>
+        let voucherData = [];
+        let currentIndex = 0;
+
+        // Pre-loaded voucher data from Summer_maam.csv
+        const preloadedVouchers = [
+            "001919", "002370", "003306", "004829", "004876", "005281", "006820", "010281", "015306", "021454",
+            "023429", "023967", "026408", "029022", "029501", "033370", "035509", "036185", "038618", "039689",
+            "043035", "044625", "045311", "045453", "046226", "049282", "049959", "052459", "057934", "060953",
+            "064773", "067606", "071492", "074827", "077070", "077407", "078091", "081385", "084254", "084293",
+            "086660", "087620", "088681", "089660", "094428", "096730", "099270", "099891", "100558", "101147",
+            "104289", "111415", "112352", "112619", "113261", "113280", "114044", "115189", "115772", "117297",
+            "117690", "118577", "119569", "120426", "121926", "125849", "126036", "126759", "128954", "130345",
+            "131521", "133289", "133908", "134368", "137624", "137788", "139932", "140386", "141319", "143622",
+            "144199", "146486", "149816", "150153", "153102", "154369", "159992", "163869", "164716", "165543",
+            "168270", "169849", "169854", "170399", "174056", "174804", "177512", "178104", "180525", "182460",
+            "183141", "188380", "189950", "190449", "192284", "194094", "195512", "195838", "199541", "199867",
+            "205851", "206139", "207057", "211892", "213659", "226898", "228082", "230796", "231059", "231801",
+            "234744", "234881", "235482", "238520", "240846", "241714", "243630", "243996", "245146", "248857",
+            "255935", "256731", "258335", "259453", "260722", "268153", "269343", "271941", "272594", "273013",
+            "273849", "274288", "274899", "275699", "276395", "277452", "277971", "281290", "283192", "283377",
+            "283926", "284146", "285651", "286182", "288291", "288339", "290872", "292631", "295032", "298072",
+            "302024", "302038", "303344", "303385", "305117", "306031", "308591", "309845", "315422", "320144",
+            "327122", "329263", "329798", "333669", "335764", "339350", "339376", "341565", "348014", "348307",
+            "349171", "349477", "349534", "349870", "350243", "351670", "351946", "354359", "354891", "358726",
+            "358748", "361336", "363219", "364177", "365218", "366719", "370091", "371916", "371965", "372950",
+            "373806", "374581", "376589", "383883", "384664", "385257", "387164", "387417", "391195", "391347",
+            "394467", "396278", "396313", "400678", "402257", "406411", "407292", "410314", "411186", "411583",
+            "413508", "421545", "425968", "428532", "431604", "432681", "435615", "437401", "440954", "443238",
+            "447141", "449650", "460209", "461754", "461981", "463010", "464311", "465260", "466573", "467458",
+            "476368", "481770", "481968", "486814", "488953", "489063", "489465", "490722", "494220", "495276",
+            "495497", "495748", "498108", "499537", "501521", "502010", "502179", "510914", "514147", "521075",
+            "522171", "523057", "523219", "523497", "528622", "528975", "532730", "532783", "533152", "533483",
+            "535910", "536041", "536355", "537551", "541417", "541500", "543404", "544342", "546367", "550890",
+            "553320", "554318", "554642", "557124", "557681", "558010", "559447", "561825", "564138", "564500",
+            "564697", "567614", "567616", "573156", "574929", "580541", "587764", "587867", "588174", "590265",
+            "596074", "596292", "597863", "605074", "605532", "606475", "606869", "609538", "611653", "615256",
+            "616265", "617929", "618347", "618562", "623600", "627085", "628314", "631398", "631626", "631854",
+            "633955", "639241", "640214", "641695", "643290", "643390", "648072", "648181", "648555", "648835",
+            "649196", "651272", "652475", "656760", "657979", "658711", "660226", "662041", "663511", "669300",
+            "669382", "669614", "669679", "672736", "674437", "676605", "678959", "679662", "684716", "684916",
+            "687244", "688150", "690953", "692428", "692447", "698469", "699726", "699761", "702438", "707828",
+            "713422", "714714", "717388", "719254", "724199", "724652", "725579", "726230", "731396", "732249",
+            "733733", "735739", "735955", "737309", "738084", "739219", "740871", "741995", "743826", "744031",
+            "745066", "746232", "747999", "750021", "750323", "754724", "754995", "755622", "759116", "759133",
+            "762523", "762571", "766874", "769722", "770988", "772801", "775500", "778323", "782270", "785632",
+            "788324", "789520", "790045", "797036", "798518", "799374", "799386", "799724", "803251", "805025",
+            "810276", "810339", "811138", "815138", "819746", "822879", "823771", "824094", "825185", "826651",
+            "827382", "828445", "830888", "834807", "835645", "835749", "837150", "837605", "838053", "838494",
+            "839182", "846291", "846870", "847715", "851591", "852574", "854527", "858155", "859083", "865116",
+            "865535", "867103", "868695", "870510", "877387", "879255", "879293", "882055", "890517", "891506",
+            "892936", "896482", "897427", "898790", "898880", "900201", "900808", "900867", "902056", "902425",
+            "904484", "906294", "908741", "918247", "927807", "927984", "930795", "933592", "937017", "937511",
+            "938767", "938829", "939000", "940172", "941867", "943762", "944214", "947397", "951252", "952071",
+            "952565", "952584", "954690", "955234", "955240", "961208", "962646", "963622", "963719", "963825",
+            "967151", "975954", "979349", "982476", "983069", "983896", "986010", "987928", "994175"
+        ];
+
+        // Initialize with all voucher codes
+        function initializeVouchers() {
+            voucherData = preloadedVouchers.map(code => ({
+                code: code,
+                expiry: "2024-12-31",
+                wifi: "PCC Student Wifi",
+                used: false
+            }));
+            currentIndex = 0;
+            updateNavigationButtons();
+            displayCurrentVoucher();
+        }
+
+        // Navigate through vouchers
+        function navigateVoucher(direction) {
+            if (voucherData.length === 0) return;
+            
+            let newIndex = currentIndex + direction;
+            
+            if (newIndex >= 0 && newIndex < voucherData.length) {
+                currentIndex = newIndex;
+                displayCurrentVoucher();
+                updateNavigationButtons();
+            }
+        }
+
+        // Toggle voucher used status
+        function toggleVoucherUsed() {
+            if (voucherData.length === 0) return;
+            
+            voucherData[currentIndex].used = !voucherData[currentIndex].used;
+            displayCurrentVoucher();
+        }
+
+        // Display current voucher
+        function displayCurrentVoucher() {
+            if (voucherData.length === 0 || currentIndex >= voucherData.length) return;
+            
+            const voucher = voucherData[currentIndex];
+            
+            // Update display
+            const voucherDisplay = document.getElementById('voucher-code-display');
+            voucherDisplay.textContent = voucher.code;
+            document.getElementById('voucher').value = voucher.code;
+            
+            // Apply highlighting if used
+            if (voucher.used) {
+                voucherDisplay.classList.add('voucher-used');
+                document.getElementById('mark-used-btn').textContent = 'Mark Unused';
+            } else {
+                voucherDisplay.classList.remove('voucher-used');
+                document.getElementById('mark-used-btn').textContent = 'Mark Used';
+            }
+            
+            // Update expiry
+            const expiryDate = new Date(voucher.expiry);
+            const formattedDate = expiryDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('valid-until').textContent = formattedDate;
+            document.getElementById('expiry').value = voucher.expiry;
+            
+            // Update WiFi name
+            document.getElementById('wifi-name-display').textContent = voucher.wifi;
+            document.getElementById('wifi-select').value = voucher.wifi;
+            
+            // Update counter
+            const usedCount = voucherData.filter(v => v.used).length;
+            document.getElementById('voucher-counter').textContent = 
+                `${currentIndex + 1} / ${voucherData.length} (${usedCount} used)`;
+        }
+
+        // Update navigation buttons state
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            if (voucherData.length === 0) {
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+                return;
+            }
+            
+            prevBtn.disabled = currentIndex <= 0;
+            nextBtn.disabled = currentIndex >= voucherData.length - 1;
+        }
+
+        // Initialize on load
+        window.addEventListener("DOMContentLoaded", function () {
+            initializeVouchers();
+            
+            const expiryInput = document.getElementById("expiry");
+            const validUntilSpan = document.getElementById("valid-until");
+            const voucherInput = document.getElementById("voucher");
+            const voucherDisplay = document.getElementById("voucher-code-display");
+            const wifiSelect = document.getElementById("wifi-select");
+            const wifiNameDisplay = document.getElementById("wifi-name-display");
+
+            expiryInput.addEventListener("change", function () {
+                if (this.value) {
+                    const selectedDate = new Date(this.value);
+                    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                    validUntilSpan.textContent = selectedDate.toLocaleDateString(undefined, options);
+                }
+            });
+
+            voucherInput.addEventListener("input", function () {
+                voucherDisplay.textContent = this.value.toUpperCase() || "______";
+            });
+
+            wifiSelect.addEventListener("change", function () {
+                if (this.value && this.value !== "Select Wifi Name") {
+                    wifiNameDisplay.textContent = this.value;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
